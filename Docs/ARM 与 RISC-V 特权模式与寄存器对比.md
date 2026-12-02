@@ -1,161 +1,14 @@
 # 1 处理器运行模式
 
 ## 1.1 ARM运行模式
-### 1.1.1 ARM V7v
-~~~mermaid
-block
-	columns 1
-	block
-		columns 2
-		block:NormalWorld["NormalWorld"]
-			columns 1
-			block:normalPl0["PL0(APPS)"]
-				normalUsr["USR"]
-			end
-			block:normalPl1["PL1"]
-				block:normalGuestOs["Guest OS"]
-					normalFiq["FIQ"]
-					normalIrq["IRQ"]
-					normalSvc["SVC"]
-					normalAbt["ABT"]
-					normalUnd["UND"]
-					normalSys["SYS"]
-				end
-			end
-			block:normalPl2["PL2"]
-				normalHyp["HYP"]
-			end
-		end
-		block:SecurityWorld1["SecurityWorld"]
-			columns 1
-			block:secPl0["PL0(APPS)"]
-				secUsr["USR"]
-			end
-			block:secPl11["PL1"]
-				block:secGuestOs["Trusted OS"]
-					secFiq["FIQ"]
-					secIrq["IRQ"]
-					secSvc["SVC"]
-					secAbt["ABT"]
-					secUnd["UND"]
-					secSys["SYS"]
-				end
-			end
-		end
-	end
-	block:SecurityWorld2["SecurityWorld"]
-		block:secPl12["PL1"]
-			columns 1
-			secMon["Mon"]
-		end
-	end
-	
-	style secPl11 fill:#939,stroke:#333,stroke-width:4px
-	style secPl12 fill:#939,stroke:#333,stroke-width:4px
-~~~
+### 1.1.1 ARM V7
+![ArmV7 特权模式](mermaid/armv7-modes.svg)
 
 ### 1.1.2 ARM V8 
 #### 1.1.2.1 AArch32
-~~~mermaid
-block
-	columns 1
-	block
-		columns 2
-		block:ree["REE"]
-			columns 1
-			block:normalEl0["EL0(APPS)"]
-				normalUsr["USR"]
-			end
-			block:normalEl1["EL1"]
-				block:normalGuestOs["Guest OS"]
-					normalFiq["FIQ"]
-					normalIrq["IRQ"]
-					normalSvc["SVC"]
-					normalAbt["ABT"]
-					normalUnd["UND"]
-					normalSys["SYS"]
-				end
-			end
-			block:normalEl2["EL2"]
-				normalHyp["HYP"]
-			end
-		end
-		block:tee["TEE"]
-			columns 1
-			block:secEl0["EL0(APPS)"]
-				secUsr["USR"]
-			end
-			block:secEl11["EL3"]
-				block:secGuestOs["Trusted OS"]
-					secFiq["FIQ"]
-					secIrq["IRQ"]
-					secSvc["SVC"]
-					secAbt["ABT"]
-					secUnd["UND"]
-					secSys["SYS"]
-				end
-			end
-		end
-	end
-	block:tee2["TEE"]
-		block:secEl3["EL3"]
-			secMon["Mon"]
-		end
-	end
-	
-	style secEl11 fill:#939,stroke:#333,stroke-width:4px
-	style secEl3 fill:#939,stroke:#333,stroke-width:4px
-~~~
+![ArmV8 AArch32 特权模式](mermaid/armv8-aarch32-modes.svg)
 #### 1.1.2.1 AArch64
-~~~mermaid
-block
-	columns 1
-	block
-		columns 2
-		block:ree["REE"]
-			columns 1
-			block:normalEl0["EL0(APPS)"]
-				normalUsr["USR"]
-			end
-			block:normalEl1["EL1"]
-				block:normalGuestOs["Guest OS"]
-					normalFiq["FIQ"]
-					normalIrq["IRQ"]
-					normalSvc["SVC"]
-					normalAbt["ABT"]
-					normalUnd["UND"]
-					normalSys["SYS"]
-				end
-			end
-			block:normalEl2["EL2"]
-				normalHyp["HYP"]
-			end
-		end
-		block:tee["TEE"]
-			columns 1
-			block:secEl0["EL0(APPS)"]
-				secUsr["USR"]
-			end
-			block:secEl11["EL1"]
-				block:secGuestOs["Trusted OS"]
-					secFiq["FIQ"]
-					secIrq["IRQ"]
-					secSvc["SVC"]
-					secAbt["ABT"]
-					secUnd["UND"]
-					secSys["SYS"]
-				end
-			end
-		end
-	end
-	block:tee2["TEE"]
-		block:secEl3["EL3"]
-			secMon["Mon"]
-		end
-	end
-	
-	style secEl3 fill:#939,stroke:#333,stroke-width:4px
-~~~
+![ArmV8 AArch64 特权模式](mermaid/armv8-aarch64-modes.svg)
 
 | ARM特权模式         | 功能                                                   | 安全状态     | ArmV7<br>特权等级 | ArmV8 AArch32<br>特权等级 | ArmV8 AArch64<br>特权等级 |
 | --------------- | ---------------------------------------------------- | -------- | ------------- | --------------------- | --------------------- |
@@ -171,123 +24,13 @@ block
 
 ## 1.2 RISCV 运行模式
 ### 1.2.1 基础特权模式
-~~~mermaid
-block
-	columns 1
-	block:u["User Mode"]
-		columns 3
-		shell
-		应用程序
-		用户进程
-	end
-	block:s["Supervisor Mode"]
-		columns 3
-		LinuxKernel
-	    进程管理
-	    虚拟内存管理
-		系统调用处理
-	end
-	block:m["Machine Mode"]
-		columns 3
-		OpenSBI
-	    硬件初始化
-	    机器级中断与异常处理
-	end
-	
-	u--"Trap"-->s
-	s--"sret"-->u
-	s--"Trap"-->m
-	m--"mret"-->s
-~~~
-
+![RISC-V 特权模式](mermaid/riscv-modes.svg)
 
 ### 1.2.2 虚拟化特权扩展模式
-~~~mermaid
-block
-	columns 1
-	block
-		columns 3
-		block:virtualizedWorld["Virtualized World"]
-			columns 1
-			block:vuMode["VU-Mode"]
-				columns 1
-				GuestApplications["Guest Apps"]
-			end
-			block:vsMode["VS-Mode"]
-				columns 1
-				GuestOsKernel["Guest Kernel"]
-			end
-		end
-		space:1
-		block:hostWorld["Host/Hypervisor World"]
-			columns 1
-			block:uMode["U-Mode"]
-				columns 1
-				HostApplications["Host Apps"]
-			end
-			block:hsMode["HS-Mode"]
-				columns 1
-				HostKernel["Host Kernel/Hypervisor(SEE)"]
-			end
-		end
-	end
-	
-	block:mMode["M-Mode"]
-		columns 1
-		PlarformRuntimeFriware["Plarform Runtime Friware(SEE)"]
-	end
-	
-	GuestApplications--"ABI"-->GuestOsKernel
-	GuestOsKernel--"VM Exit/Trap"-->HostKernel
-	HostKernel--"进入/调度"-->GuestOsKernel
-	HostKernel--"SBI"-->PlarformRuntimeFriware
-	HostApplications--"SBI"-->HostKernel
-	
-~~~
+![RISC-V 虚拟化扩展特权模式](mermaid/riscv-hyperextend-modes.svg)
 
 ### 1.2.3 安全&非安全模式
-~~~mermaid
-block
-	columns 1
-	block
-		columns 2
-		block:normalWorld["Normal World"]
-			columns 1
-			block:normalWorldUMode["U-mode"]
-				columns 1
-				HostApplication["Host Application"]
-			end
-			block:normalWorldSMode["S-mode"]
-				columns 1
-				HostOS["Host OS"]
-			end
-		end
-		block:secureWorld["Secure World"]
-			columns 1
-			block:secureWorldUMode["U-mode"]
-				columns 1
-				TrustedApplication["Trusted Application"]
-			end
-			block:secureWorldSMode["S-mode"]
-				columns 1
-				TrustedRuntime["Trusted Runtime"]
-			end
-		end
-	end
-	block
-		columns 1
-		block:mmode["M-mode"]
-		columns 1
-			KeystoneSecureMonitor["Keystone Secure Monitor"]
-		end
-	end
-	
-	HostApplication--"ABI"-->HostOS
-	secureWorldUMode--"ABI"-->TrustedRuntime
-	HostOS--"SBI"-->KeystoneSecureMonitor
-	TrustedRuntime--"SBI"-->KeystoneSecureMonitor
-~~~
-
+![RISC-V 安全与非安全模式](mermaid/riscv-security-modes.svg)
 
 # 2 寄存器
 
@@ -308,7 +51,8 @@ block
 | 向量寄存器    | NEON 寄存器体系     | SIMD/FP 寄存器体系       | v0～v31（V 扩展）                          |
 
 
-参考资料：
-https://docs.riscv.org/reference/isa/v20250508/_attachments/riscv-privileged.pdf?utm_source=chatgpt.com#page=165
-https://docs.riscv.org/reference/isa/_attachments/riscv-privileged.pdf?utm_source=chatgpt.com#page=18
-https://www.lineo.co.jp/blog/linux/risc-v-2.html?utm_source=chatgpt.com
+# 3 参考资料
+
+1. RISC-V International. *The RISC-V Instruction Set Manual, Volume II: Privileged Architecture*. Version 20250508. [PDF](https://docs.riscv.org/reference/isa/v20250508/_attachments/riscv-privileged.pdf#page=165), p. 165. 访问日期：2026-12-02.
+2. RISC-V International. *The RISC-V Instruction Set Manual, Volume II: Privileged Architecture*. Latest. [PDF](https://docs.riscv.org/reference/isa/_attachments/riscv-privileged.pdf#page=18), p. 18. 访问日期：2026-12-02.
+3. Lineo Solutions. “RISC-Vについて学ぶ-後編”. *リネオブログ*, 2024-01-10. [文章](https://www.lineo.co.jp/blog/linux/risc-v-2.html). 访问日期：2026-12-02.
