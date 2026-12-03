@@ -1,0 +1,26 @@
+block
+	columns 1
+	block:u["User Mode"]
+		columns 3
+		shell
+		应用程序
+		用户进程
+	end
+	block:s["Supervisor Mode"]
+		columns 3
+		LinuxKernel
+	    进程管理
+	    虚拟内存管理
+		系统调用处理
+	end
+	block:m["Machine Mode"]
+		columns 3
+		OpenSBI
+	    硬件初始化
+	    机器级中断与异常处理
+	end
+	
+	u--"Trap"-->s
+	s--"sret"-->u
+	s--"Trap"-->m
+	m--"mret"-->s

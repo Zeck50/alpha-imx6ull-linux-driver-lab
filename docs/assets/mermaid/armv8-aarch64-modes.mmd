@@ -1,0 +1,47 @@
+block
+	columns 1
+	block
+		columns 2
+		block:ree["REE"]
+			columns 1
+			block:normalEl0["EL0(APPS)"]
+				normalUsr["USR"]
+			end
+			block:normalEl1["EL1"]
+				block:normalGuestOs["Guest OS"]
+					normalFiq["FIQ"]
+					normalIrq["IRQ"]
+					normalSvc["SVC"]
+					normalAbt["ABT"]
+					normalUnd["UND"]
+					normalSys["SYS"]
+				end
+			end
+			block:normalEl2["EL2"]
+				normalHyp["HYP"]
+			end
+		end
+		block:tee["TEE"]
+			columns 1
+			block:secEl0["EL0(APPS)"]
+				secUsr["USR"]
+			end
+			block:secEl11["EL1"]
+				block:secGuestOs["Trusted OS"]
+					secFiq["FIQ"]
+					secIrq["IRQ"]
+					secSvc["SVC"]
+					secAbt["ABT"]
+					secUnd["UND"]
+					secSys["SYS"]
+				end
+			end
+		end
+	end
+	block:tee2["TEE"]
+		block:secEl3["EL3"]
+			secMon["Mon"]
+		end
+	end
+	
+	style secEl3 fill:#939,stroke:#333,stroke-width:4px

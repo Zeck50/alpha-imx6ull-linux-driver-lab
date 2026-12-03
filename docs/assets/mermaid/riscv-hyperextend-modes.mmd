@@ -1,0 +1,40 @@
+block
+	columns 1
+	block
+		columns 3
+		block:virtualizedWorld["Virtualized World"]
+			columns 1
+			block:vuMode["VU-Mode"]
+				columns 1
+				GuestApplications["Guest Apps"]
+			end
+			block:vsMode["VS-Mode"]
+				columns 1
+				GuestOsKernel["Guest Kernel"]
+			end
+		end
+		space:1
+		block:hostWorld["Host/Hypervisor World"]
+			columns 1
+			block:uMode["U-Mode"]
+				columns 1
+				HostApplications["Host Apps"]
+			end
+			block:hsMode["HS-Mode"]
+				columns 1
+				HostKernel["Host Kernel/Hypervisor(SEE)"]
+			end
+		end
+	end
+	
+	block:mMode["M-Mode"]
+		columns 1
+		PlarformRuntimeFriware["Plarform Runtime Friware(SEE)"]
+	end
+	
+	GuestApplications--"ABI"-->GuestOsKernel
+	GuestOsKernel--"VM Exit/Trap"-->HostKernel
+	HostKernel--"进入/调度"-->GuestOsKernel
+	HostKernel--"SBI"-->PlarformRuntimeFriware
+	HostApplications--"SBI"-->HostKernel
+	

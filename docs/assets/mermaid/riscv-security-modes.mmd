@@ -1,0 +1,39 @@
+block
+	columns 1
+	block
+		columns 2
+		block:normalWorld["Normal World"]
+			columns 1
+			block:normalWorldUMode["U-mode"]
+				columns 1
+				HostApplication["Host Application"]
+			end
+			block:normalWorldSMode["S-mode"]
+				columns 1
+				HostOS["Host OS"]
+			end
+		end
+		block:secureWorld["Secure World"]
+			columns 1
+			block:secureWorldUMode["U-mode"]
+				columns 1
+				TrustedApplication["Trusted Application"]
+			end
+			block:secureWorldSMode["S-mode"]
+				columns 1
+				TrustedRuntime["Trusted Runtime"]
+			end
+		end
+	end
+	block
+		columns 1
+		block:mmode["M-mode"]
+		columns 1
+			KeystoneSecureMonitor["Keystone Secure Monitor"]
+		end
+	end
+	
+	HostApplication--"ABI"-->HostOS
+	secureWorldUMode--"ABI"-->TrustedRuntime
+	HostOS--"SBI"-->KeystoneSecureMonitor
+	TrustedRuntime--"SBI"-->KeystoneSecureMonitor

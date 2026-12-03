@@ -2,13 +2,13 @@
 
 ## 1.1 ARM运行模式
 ### 1.1.1 ARM V7
-![ArmV7 特权模式](mermaid/armv7-modes.svg)
+![ArmV7 特权模式](assets/images/armv7-modes.svg)
 
 ### 1.1.2 ARM V8 
 #### 1.1.2.1 AArch32
-![ArmV8 AArch32 特权模式](mermaid/armv8-aarch32-modes.svg)
+![ArmV8 AArch32 特权模式](assets/images/armv8-aarch32-modes.svg)
 #### 1.1.2.1 AArch64
-![ArmV8 AArch64 特权模式](mermaid/armv8-aarch64-modes.svg)
+![ArmV8 AArch64 特权模式](assets/images/armv8-aarch64-modes.svg)
 
 | ARM特权模式         | 功能                                                   | 安全状态     | ArmV7<br>特权等级 | ArmV8 AArch32<br>特权等级 | ArmV8 AArch64<br>特权等级 |
 | --------------- | ---------------------------------------------------- | -------- | ------------- | --------------------- | --------------------- |
@@ -24,13 +24,13 @@
 
 ## 1.2 RISCV 运行模式
 ### 1.2.1 基础特权模式
-![RISC-V 特权模式](mermaid/riscv-modes.svg)
+![RISC-V 特权模式](assets/images/riscv-modes.svg)
 
 ### 1.2.2 虚拟化特权扩展模式
-![RISC-V 虚拟化扩展特权模式](mermaid/riscv-hyperextend-modes.svg)
+![RISC-V 虚拟化扩展特权模式](assets/images/riscv-hyperextend-modes.svg)
 
 ### 1.2.3 安全&非安全模式
-![RISC-V 安全与非安全模式](mermaid/riscv-security-modes.svg)
+![RISC-V 安全与非安全模式](assets/images/riscv-security-modes.svg)
 
 # 2 寄存器
 
