@@ -1,0 +1,359 @@
+gcc -Wall -DTEST -DUNITY_FIXTURE_NO_EXTRAS  -I include/unity  -I include/mock/sdk  -I include/unity  -I include/log  -I ../include/sdk  -I ../include/driver/beep  -I ../include/driver/key  -I ../include/driver/led  -I ../include/bsp/clk  -I ../include/bsp/gpio  -I ../include/common  -I ../include/dfx/log src/testcase/test_beep.c src/testcase/test_gpio.c src/testcase/test_key.c src/testcase/test_led.c src/testcase/test_runner.c src/unity/unity.c src/unity/unity_fixture.c src/mock/clk/clk.c src/log/test_log.c ../src/driver/beep/beep.c ../src/driver/key/key.c ../src/driver/led/led.c ../src/bsp/gpio/gpio.c ../src/dfx/log/dfx_log.c -o test_runner
+In file included from src/testcase/test_beep.c:1:
+include/unity/unity_fixture.h:39:9: warning: ‘TEST’ redefined
+   39 | #define TEST(group, name) \
+      |         ^~~~
+<command-line>: note: this is the location of the previous definition
+In file included from src/testcase/test_beep.c:2:
+../include/bsp/gpio/gpio.h:138:1: warning: no semicolon at end of struct or union
+  138 | } gpio_io_sw_pad_ctl_config_union_t;
+      | ^
+src/testcase/test_beep.c: In function ‘init_reg_addr’:
+src/testcase/test_beep.c:90:30: warning: passing argument 1 of ‘for_test_gpio_inject’ discards ‘volatile’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   90 |         for_test_gpio_inject(&g_test_gpio_reg[i]);
+      |                              ^~~~~~~~~~~~~~~~~~~
+../include/bsp/gpio/gpio.h:172:39: note: expected ‘gpio_reg_t *’ {aka ‘struct gpio_reg *’} but argument is of type ‘volatile gpio_reg_t *’ {aka ‘volatile struct gpio_reg *’}
+  172 | void for_test_gpio_inject(gpio_reg_t *input_gpio_reg);
+      |                           ~~~~~~~~~~~~^~~~~~~~~~~~~~
+In file included from src/testcase/test_gpio.c:1:
+include/unity/unity_fixture.h:39:9: warning: ‘TEST’ redefined
+   39 | #define TEST(group, name) \
+      |         ^~~~
+<command-line>: note: this is the location of the previous definition
+In file included from src/testcase/test_gpio.c:2:
+../include/bsp/gpio/gpio.h:138:1: warning: no semicolon at end of struct or union
+  138 | } gpio_io_sw_pad_ctl_config_union_t;
+      | ^
+src/testcase/test_gpio.c: In function ‘init_reg_addr’:
+src/testcase/test_gpio.c:92:30: warning: passing argument 1 of ‘for_test_gpio_inject’ discards ‘volatile’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   92 |         for_test_gpio_inject(&g_test_gpio_reg[i]);
+      |                              ^~~~~~~~~~~~~~~~~~~
+../include/bsp/gpio/gpio.h:172:39: note: expected ‘gpio_reg_t *’ {aka ‘struct gpio_reg *’} but argument is of type ‘volatile gpio_reg_t *’ {aka ‘volatile struct gpio_reg *’}
+  172 | void for_test_gpio_inject(gpio_reg_t *input_gpio_reg);
+      |                           ~~~~~~~~~~~~^~~~~~~~~~~~~~
+src/testcase/test_gpio.c: In function ‘TEST_GPIO_TEST_INIT_SUCCESS_0001_’:
+src/testcase/test_gpio.c:127:80: error: passing argument 2 of ‘test_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  127 |     test_log_info("gpio1_io3_reg1.mux_reg.reg_value:%u", gpio1_io3_reg1.mux_reg.reg_value);
+      |                                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+      |                                                                                |
+      |                                                                                uint32_t {aka unsigned int}
+In file included from src/testcase/test_gpio.c:5:
+../include/dfx/log/dfx_log.h:17:55: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                           ~~~~~~~~~~~~^~~~~~~~
+src/testcase/test_gpio.c:127:5: error: too few arguments to function ‘test_log_info’; expected at least 3, have 2
+  127 |     test_log_info("gpio1_io3_reg1.mux_reg.reg_value:%u", gpio1_io3_reg1.mux_reg.reg_value);
+      |     ^~~~~~~~~~~~~
+../include/dfx/log/dfx_log.h:17:6: note: declared here
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |      ^~~~~~~~~~~~~
+src/testcase/test_gpio.c:128:88: error: passing argument 2 of ‘test_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  128 |     test_log_info("gpio1_io3_reg1.pad_ctl_reg.reg_value:%u", gpio1_io3_reg1.pad_ctl_reg.reg_value);
+      |                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+      |                                                                                        |
+      |                                                                                        uint32_t {aka unsigned int}
+../include/dfx/log/dfx_log.h:17:55: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                           ~~~~~~~~~~~~^~~~~~~~
+src/testcase/test_gpio.c:128:5: error: too few arguments to function ‘test_log_info’; expected at least 3, have 2
+  128 |     test_log_info("gpio1_io3_reg1.pad_ctl_reg.reg_value:%u", gpio1_io3_reg1.pad_ctl_reg.reg_value);
+      |     ^~~~~~~~~~~~~
+../include/dfx/log/dfx_log.h:17:6: note: declared here
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |      ^~~~~~~~~~~~~
+src/testcase/test_gpio.c:129:82: error: passing argument 2 of ‘test_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  129 |     test_log_info("gpio1_io3_reg1.gdir_reg.reg_value:%u", gpio1_io3_reg1.gdir_reg.reg_value);
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+      |                                                                                  |
+      |                                                                                  uint32_t {aka unsigned int}
+../include/dfx/log/dfx_log.h:17:55: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                           ~~~~~~~~~~~~^~~~~~~~
+src/testcase/test_gpio.c:129:5: error: too few arguments to function ‘test_log_info’; expected at least 3, have 2
+  129 |     test_log_info("gpio1_io3_reg1.gdir_reg.reg_value:%u", gpio1_io3_reg1.gdir_reg.reg_value);
+      |     ^~~~~~~~~~~~~
+../include/dfx/log/dfx_log.h:17:6: note: declared here
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |      ^~~~~~~~~~~~~
+src/testcase/test_gpio.c:130:78: error: passing argument 2 of ‘test_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  130 |     test_log_info("gpio1_io3_reg1.dr_reg.reg_value:%u", gpio1_io3_reg1.dr_reg.reg_value);
+      |                                                         ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+      |                                                                              |
+      |                                                                              uint32_t {aka unsigned int}
+../include/dfx/log/dfx_log.h:17:55: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                           ~~~~~~~~~~~~^~~~~~~~
+src/testcase/test_gpio.c:130:5: error: too few arguments to function ‘test_log_info’; expected at least 3, have 2
+  130 |     test_log_info("gpio1_io3_reg1.dr_reg.reg_value:%u", gpio1_io3_reg1.dr_reg.reg_value);
+      |     ^~~~~~~~~~~~~
+../include/dfx/log/dfx_log.h:17:6: note: declared here
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |      ^~~~~~~~~~~~~
+src/testcase/test_gpio.c: In function ‘TEST_GPIO_TEST_INIT_SUCCESS_0002_’:
+src/testcase/test_gpio.c:153:80: error: passing argument 2 of ‘test_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  153 |     test_log_info("gpio1_io5_reg1.mux_reg.reg_value:%u", gpio1_io5_reg1.mux_reg.reg_value);
+      |                                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+      |                                                                                |
+      |                                                                                uint32_t {aka unsigned int}
+../include/dfx/log/dfx_log.h:17:55: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                           ~~~~~~~~~~~~^~~~~~~~
+src/testcase/test_gpio.c:153:5: error: too few arguments to function ‘test_log_info’; expected at least 3, have 2
+  153 |     test_log_info("gpio1_io5_reg1.mux_reg.reg_value:%u", gpio1_io5_reg1.mux_reg.reg_value);
+      |     ^~~~~~~~~~~~~
+../include/dfx/log/dfx_log.h:17:6: note: declared here
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |      ^~~~~~~~~~~~~
+src/testcase/test_gpio.c:154:88: error: passing argument 2 of ‘test_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  154 |     test_log_info("gpio1_io5_reg1.pad_ctl_reg.reg_value:%u", gpio1_io5_reg1.pad_ctl_reg.reg_value);
+      |                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+      |                                                                                        |
+      |                                                                                        uint32_t {aka unsigned int}
+../include/dfx/log/dfx_log.h:17:55: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                           ~~~~~~~~~~~~^~~~~~~~
+src/testcase/test_gpio.c:154:5: error: too few arguments to function ‘test_log_info’; expected at least 3, have 2
+  154 |     test_log_info("gpio1_io5_reg1.pad_ctl_reg.reg_value:%u", gpio1_io5_reg1.pad_ctl_reg.reg_value);
+      |     ^~~~~~~~~~~~~
+../include/dfx/log/dfx_log.h:17:6: note: declared here
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |      ^~~~~~~~~~~~~
+src/testcase/test_gpio.c:155:82: error: passing argument 2 of ‘test_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  155 |     test_log_info("gpio1_io5_reg1.gdir_reg.reg_value:%u", gpio1_io5_reg1.gdir_reg.reg_value);
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+      |                                                                                  |
+      |                                                                                  uint32_t {aka unsigned int}
+../include/dfx/log/dfx_log.h:17:55: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                           ~~~~~~~~~~~~^~~~~~~~
+src/testcase/test_gpio.c:155:5: error: too few arguments to function ‘test_log_info’; expected at least 3, have 2
+  155 |     test_log_info("gpio1_io5_reg1.gdir_reg.reg_value:%u", gpio1_io5_reg1.gdir_reg.reg_value);
+      |     ^~~~~~~~~~~~~
+../include/dfx/log/dfx_log.h:17:6: note: declared here
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |      ^~~~~~~~~~~~~
+src/testcase/test_gpio.c:156:78: error: passing argument 2 of ‘test_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  156 |     test_log_info("gpio1_io5_reg1.dr_reg.reg_value:%u", gpio1_io5_reg1.dr_reg.reg_value);
+      |                                                         ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+      |                                                                              |
+      |                                                                              uint32_t {aka unsigned int}
+../include/dfx/log/dfx_log.h:17:55: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                           ~~~~~~~~~~~~^~~~~~~~
+src/testcase/test_gpio.c:156:5: error: too few arguments to function ‘test_log_info’; expected at least 3, have 2
+  156 |     test_log_info("gpio1_io5_reg1.dr_reg.reg_value:%u", gpio1_io5_reg1.dr_reg.reg_value);
+      |     ^~~~~~~~~~~~~
+../include/dfx/log/dfx_log.h:17:6: note: declared here
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |      ^~~~~~~~~~~~~
+src/testcase/test_gpio.c: In function ‘TEST_GPIO_TEST_INIT_SUCCESS_0003_’:
+src/testcase/test_gpio.c:180:84: error: passing argument 2 of ‘test_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  180 |     test_log_info("gpio1_io1_reg18.mux_reg.reg_value:0x%x", gpio1_io1_reg18.mux_reg.reg_value);
+      |                                                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+      |                                                                                    |
+      |                                                                                    uint32_t {aka unsigned int}
+../include/dfx/log/dfx_log.h:17:55: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                           ~~~~~~~~~~~~^~~~~~~~
+src/testcase/test_gpio.c:180:5: error: too few arguments to function ‘test_log_info’; expected at least 3, have 2
+  180 |     test_log_info("gpio1_io1_reg18.mux_reg.reg_value:0x%x", gpio1_io1_reg18.mux_reg.reg_value);
+      |     ^~~~~~~~~~~~~
+../include/dfx/log/dfx_log.h:17:6: note: declared here
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |      ^~~~~~~~~~~~~
+src/testcase/test_gpio.c:181:92: error: passing argument 2 of ‘test_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  181 |     test_log_info("gpio1_io1_reg18.pad_ctl_reg.reg_value:0x%x", gpio1_io1_reg18.pad_ctl_reg.reg_value);
+      |                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+      |                                                                                            |
+      |                                                                                            uint32_t {aka unsigned int}
+../include/dfx/log/dfx_log.h:17:55: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                           ~~~~~~~~~~~~^~~~~~~~
+src/testcase/test_gpio.c:181:5: error: too few arguments to function ‘test_log_info’; expected at least 3, have 2
+  181 |     test_log_info("gpio1_io1_reg18.pad_ctl_reg.reg_value:0x%x", gpio1_io1_reg18.pad_ctl_reg.reg_value);
+      |     ^~~~~~~~~~~~~
+../include/dfx/log/dfx_log.h:17:6: note: declared here
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |      ^~~~~~~~~~~~~
+src/testcase/test_gpio.c:182:86: error: passing argument 2 of ‘test_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  182 |     test_log_info("gpio1_io1_reg18.gdir_reg.reg_value:0x%x", gpio1_io1_reg18.gdir_reg.reg_value);
+      |                                                              ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+      |                                                                                      |
+      |                                                                                      uint32_t {aka unsigned int}
+../include/dfx/log/dfx_log.h:17:55: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                           ~~~~~~~~~~~~^~~~~~~~
+src/testcase/test_gpio.c:182:5: error: too few arguments to function ‘test_log_info’; expected at least 3, have 2
+  182 |     test_log_info("gpio1_io1_reg18.gdir_reg.reg_value:0x%x", gpio1_io1_reg18.gdir_reg.reg_value);
+      |     ^~~~~~~~~~~~~
+../include/dfx/log/dfx_log.h:17:6: note: declared here
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |      ^~~~~~~~~~~~~
+src/testcase/test_gpio.c:183:82: error: passing argument 2 of ‘test_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  183 |     test_log_info("gpio1_io1_reg18.dr_reg.reg_value:0x%x", gpio1_io1_reg18.dr_reg.reg_value);
+      |                                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+      |                                                                                  |
+      |                                                                                  uint32_t {aka unsigned int}
+../include/dfx/log/dfx_log.h:17:55: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                           ~~~~~~~~~~~~^~~~~~~~
+src/testcase/test_gpio.c:183:5: error: too few arguments to function ‘test_log_info’; expected at least 3, have 2
+  183 |     test_log_info("gpio1_io1_reg18.dr_reg.reg_value:0x%x", gpio1_io1_reg18.dr_reg.reg_value);
+      |     ^~~~~~~~~~~~~
+../include/dfx/log/dfx_log.h:17:6: note: declared here
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |      ^~~~~~~~~~~~~
+src/testcase/test_gpio.c: In function ‘TEST_GPIO_TEST_UPDATE_SUCCESS_0001_’:
+src/testcase/test_gpio.c:214:81: error: passing argument 2 of ‘test_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  214 |     test_log_info("## gpio1_io3_reg1.dr_reg.reg_value:%x", gpio1_io3_reg1.dr_reg.reg_value);
+      |                                                            ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+      |                                                                                 |
+      |                                                                                 uint32_t {aka unsigned int}
+../include/dfx/log/dfx_log.h:17:55: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                           ~~~~~~~~~~~~^~~~~~~~
+src/testcase/test_gpio.c:214:5: error: too few arguments to function ‘test_log_info’; expected at least 3, have 2
+  214 |     test_log_info("## gpio1_io3_reg1.dr_reg.reg_value:%x", gpio1_io3_reg1.dr_reg.reg_value);
+      |     ^~~~~~~~~~~~~
+../include/dfx/log/dfx_log.h:17:6: note: declared here
+   17 | void test_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |      ^~~~~~~~~~~~~
+In file included from src/testcase/test_key.c:1:
+include/unity/unity_fixture.h:39:9: warning: ‘TEST’ redefined
+   39 | #define TEST(group, name) \
+      |         ^~~~
+<command-line>: note: this is the location of the previous definition
+In file included from src/testcase/test_key.c:2:
+../include/bsp/gpio/gpio.h:138:1: warning: no semicolon at end of struct or union
+  138 | } gpio_io_sw_pad_ctl_config_union_t;
+      | ^
+src/testcase/test_key.c: In function ‘init_reg_addr’:
+src/testcase/test_key.c:90:30: warning: passing argument 1 of ‘for_test_gpio_inject’ discards ‘volatile’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   90 |         for_test_gpio_inject(&g_test_gpio_reg[i]);
+      |                              ^~~~~~~~~~~~~~~~~~~
+../include/bsp/gpio/gpio.h:172:39: note: expected ‘gpio_reg_t *’ {aka ‘struct gpio_reg *’} but argument is of type ‘volatile gpio_reg_t *’ {aka ‘volatile struct gpio_reg *’}
+  172 | void for_test_gpio_inject(gpio_reg_t *input_gpio_reg);
+      |                           ~~~~~~~~~~~~^~~~~~~~~~~~~~
+In file included from src/testcase/test_led.c:1:
+include/unity/unity_fixture.h:39:9: warning: ‘TEST’ redefined
+   39 | #define TEST(group, name) \
+      |         ^~~~
+<command-line>: note: this is the location of the previous definition
+In file included from src/testcase/test_led.c:2:
+../include/bsp/gpio/gpio.h:138:1: warning: no semicolon at end of struct or union
+  138 | } gpio_io_sw_pad_ctl_config_union_t;
+      | ^
+src/testcase/test_led.c: In function ‘init_reg_addr’:
+src/testcase/test_led.c:90:30: warning: passing argument 1 of ‘for_test_gpio_inject’ discards ‘volatile’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   90 |         for_test_gpio_inject(&g_test_gpio_reg[i]);
+      |                              ^~~~~~~~~~~~~~~~~~~
+../include/bsp/gpio/gpio.h:172:39: note: expected ‘gpio_reg_t *’ {aka ‘struct gpio_reg *’} but argument is of type ‘volatile gpio_reg_t *’ {aka ‘volatile struct gpio_reg *’}
+  172 | void for_test_gpio_inject(gpio_reg_t *input_gpio_reg);
+      |                           ~~~~~~~~~~~~^~~~~~~~~~~~~~
+In file included from src/testcase/test_runner.c:1:
+include/unity/unity_fixture.h:39:9: warning: ‘TEST’ redefined
+   39 | #define TEST(group, name) \
+      |         ^~~~
+<command-line>: note: this is the location of the previous definition
+In file included from src/unity/unity_fixture.c:8:
+include/unity/unity_fixture.h:39:9: warning: ‘TEST’ redefined
+   39 | #define TEST(group, name) \
+      |         ^~~~
+<command-line>: note: this is the location of the previous definition
+In file included from ../src/driver/beep/beep.c:2:
+../include/bsp/gpio/gpio.h:138:1: warning: no semicolon at end of struct or union
+  138 | } gpio_io_sw_pad_ctl_config_union_t;
+      | ^
+In file included from ../src/driver/key/key.c:2:
+../include/bsp/gpio/gpio.h:138:1: warning: no semicolon at end of struct or union
+  138 | } gpio_io_sw_pad_ctl_config_union_t;
+      | ^
+In file included from ../src/driver/led/led.c:2:
+../include/bsp/gpio/gpio.h:138:1: warning: no semicolon at end of struct or union
+  138 | } gpio_io_sw_pad_ctl_config_union_t;
+      | ^
+In file included from ../src/bsp/gpio/gpio.c:2:
+../include/bsp/gpio/gpio.h:138:1: warning: no semicolon at end of struct or union
+  138 | } gpio_io_sw_pad_ctl_config_union_t;
+      | ^
+../src/bsp/gpio/gpio.c: In function ‘gpio_reg_update’:
+../src/bsp/gpio/gpio.c:97:76: error: passing argument 2 of ‘bsp_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+   97 |                         bsp_log_info("g_io_level:%u, input_io_level:%u\n", g_io_level, input_io_level);
+      |                                                                            ^~~~~~~~~~
+      |                                                                            |
+      |                                                                            uint32_t {aka unsigned int}
+In file included from ../src/bsp/gpio/gpio.c:4:
+../include/dfx/log/dfx_log.h:13:54: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   13 | void bsp_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                          ~~~~~~~~~~~~^~~~~~~~
+../src/bsp/gpio/gpio.c:97:88: error: passing argument 3 of ‘bsp_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+   97 |                         bsp_log_info("g_io_level:%u, input_io_level:%u\n", g_io_level, input_io_level);
+      |                                                                                        ^~~~~~~~~~~~~~
+      |                                                                                        |
+      |                                                                                        uint32_t {aka unsigned int}
+../include/dfx/log/dfx_log.h:13:76: note: expected ‘const char *’ but argument is of type ‘uint32_t’ {aka ‘unsigned int’}
+   13 | void bsp_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                                                ~~~~~~~~~~~~^~~
+../src/bsp/gpio/gpio.c:99:41: error: passing argument 2 of ‘bsp_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+   99 |                                         is_mux_reg_need_update, is_pad_reg_need_update, is_gdir_need_update, is_dr_need_update);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~
+      |                                         |
+      |                                         _Bool
+../include/dfx/log/dfx_log.h:13:54: note: expected ‘const char *’ but argument is of type ‘_Bool’
+   13 | void bsp_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                          ~~~~~~~~~~~~^~~~~~~~
+../src/bsp/gpio/gpio.c:99:65: error: passing argument 3 of ‘bsp_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+   99 |                                         is_mux_reg_need_update, is_pad_reg_need_update, is_gdir_need_update, is_dr_need_update);
+      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~
+      |                                                                 |
+      |                                                                 _Bool
+../include/dfx/log/dfx_log.h:13:76: note: expected ‘const char *’ but argument is of type ‘_Bool’
+   13 | void bsp_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                                                ~~~~~~~~~~~~^~~
+../src/bsp/gpio/gpio.c:87:26: warning: unused variable ‘g_pad_ctl_reg_value’ [-Wunused-variable]
+   87 |                 uint32_t g_pad_ctl_reg_value = g_gpio_reg[i].pad_ctl_reg.reg_value;
+      |                          ^~~~~~~~~~~~~~~~~~~
+../src/bsp/gpio/gpio.c: In function ‘gpio_update_io_level’:
+../src/bsp/gpio/gpio.c:182:81: error: passing argument 2 of ‘bsp_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  182 |         bsp_log_info("## before temp.level:%u, gpio_io_config->level:%u\n", temp.level, gpio_io_config->level);
+      |                                                                             ~~~~^~~~~~
+      |                                                                                 |
+      |                                                                                 enum gpio_io_level
+../include/dfx/log/dfx_log.h:13:54: note: expected ‘const char *’ but argument is of type ‘enum gpio_io_level’
+   13 | void bsp_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                          ~~~~~~~~~~~~^~~~~~~~
+../src/bsp/gpio/gpio.c:182:103: error: passing argument 3 of ‘bsp_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  182 |         bsp_log_info("## before temp.level:%u, gpio_io_config->level:%u\n", temp.level, gpio_io_config->level);
+      |                                                                                         ~~~~~~~~~~~~~~^~~~~~~
+      |                                                                                                       |
+      |                                                                                                       enum gpio_io_level
+../include/dfx/log/dfx_log.h:13:76: note: expected ‘const char *’ but argument is of type ‘enum gpio_io_level’
+   13 | void bsp_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                                                ~~~~~~~~~~~~^~~
+../src/bsp/gpio/gpio.c:184:80: error: passing argument 2 of ‘bsp_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  184 |         bsp_log_info("## after temp.level:%u, gpio_io_config->level:%u\n", temp.level, gpio_io_config->level);
+      |                                                                            ~~~~^~~~~~
+      |                                                                                |
+      |                                                                                enum gpio_io_level
+../include/dfx/log/dfx_log.h:13:54: note: expected ‘const char *’ but argument is of type ‘enum gpio_io_level’
+   13 | void bsp_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                          ~~~~~~~~~~~~^~~~~~~~
+../src/bsp/gpio/gpio.c:184:102: error: passing argument 3 of ‘bsp_log_info’ makes pointer from integer without a cast [-Wint-conversion]
+  184 |         bsp_log_info("## after temp.level:%u, gpio_io_config->level:%u\n", temp.level, gpio_io_config->level);
+      |                                                                                        ~~~~~~~~~~~~~~^~~~~~~
+      |                                                                                                      |
+      |                                                                                                      enum gpio_io_level
+../include/dfx/log/dfx_log.h:13:76: note: expected ‘const char *’ but argument is of type ‘enum gpio_io_level’
+   13 | void bsp_log_info(const char* func_name, const char* line_num, const char *fmt, ...);
+      |                                                                ~~~~~~~~~~~~^~~
+../src/bsp/gpio/gpio.c: At top level:
+../src/bsp/gpio/gpio.c:8:17: warning: ‘g_gpio5_io1_level’ defined but not used [-Wunused-variable]
+    8 | static uint32_t g_gpio5_io1_level = UINT32_MAX;
+      |                 ^~~~~~~~~~~~~~~~~
+../src/bsp/gpio/gpio.c:7:17: warning: ‘g_gpio1_io18_level’ defined but not used [-Wunused-variable]
+    7 | static uint32_t g_gpio1_io18_level = UINT32_MAX;
+      |                 ^~~~~~~~~~~~~~~~~~
+../src/bsp/gpio/gpio.c:6:17: warning: ‘g_gpio1_io3_level’ defined but not used [-Wunused-variable]
+    6 | static uint32_t g_gpio1_io3_level = UINT32_MAX;
+      |                 ^~~~~~~~~~~~~~~~~
+make: *** [Makefile:36: test_runner] Error 1
