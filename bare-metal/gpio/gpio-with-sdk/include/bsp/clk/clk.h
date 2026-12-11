@@ -11,7 +11,7 @@
 #define CCM_CCGR5 (*((uint32_t *)0X020C407C))
 #define CCM_CCGR6 (*((uint32_t *)0X020C4080))
 
-void clk_init();
+int clk_init();
 void delay_ms(uint32_t n);
 void delay_s(uint32_t n);
 

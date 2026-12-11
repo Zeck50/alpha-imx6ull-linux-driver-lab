@@ -1,6 +1,6 @@
 #include "clk.h"
 
-void clk_init()
+int clk_init()
 {
 }
 

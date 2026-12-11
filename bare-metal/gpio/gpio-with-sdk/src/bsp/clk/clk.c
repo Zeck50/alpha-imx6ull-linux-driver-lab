@@ -1,6 +1,7 @@
 #include "clk.h"
+#include "common.h"
 
-void clk_init()
+int clk_init()
 {
 	CCM_CCGR0 = 0xFFFFFFFF;
 	CCM_CCGR1 = 0xFFFFFFFF;
@@ -9,6 +10,8 @@ void clk_init()
 	CCM_CCGR4 = 0xFFFFFFFF;
 	CCM_CCGR5 = 0xFFFFFFFF;
 	CCM_CCGR6 = 0xFFFFFFFF;
+
+	return RESULT_SUCCESS;
 }
 
 static void delay_basic(uint32_t n)

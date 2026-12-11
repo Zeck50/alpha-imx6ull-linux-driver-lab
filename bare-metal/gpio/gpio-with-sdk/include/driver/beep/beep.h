@@ -10,10 +10,10 @@ typedef enum beep_status
     BEEP_STATUS_END,
 } beep_status_t;
 
-void beep_init();
-void beep_toggle();
-void beep_set_status(uint32_t status);
-uint32_t beep_get_status();
+int beep_init();
+int beep_status_toggle();
+int beep_status_set(const uint32_t status);
+int beep_status_get(uint32_t *status_ptr);
 
 #ifdef TEST
 void test_beep_set_status(uint32_t status);
