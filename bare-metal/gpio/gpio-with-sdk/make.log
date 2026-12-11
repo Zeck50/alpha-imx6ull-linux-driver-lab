@@ -1,0 +1,167 @@
+mkdir -p obj
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/start.o startup/start.S
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/lib1funcs.o src/common/stdio/lib1funcs.S
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -Wa,-mimplicit-it=thumb -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/main.o src/main.c
+In file included from include/sdk/imx6ul.h:16:0,
+                 from include/bsp/uart/bsp_uart.h:3,
+                 from src/main.c:4:
+include/sdk/fsl_common.h: In function ‘DisableGlobalIRQ’:
+include/sdk/fsl_common.h:404:5: warning: implicit declaration of function ‘__get_PRIMASK’ [-Wimplicit-function-declaration]
+     uint32_t regPrimask = __get_PRIMASK();
+     ^
+include/sdk/fsl_common.h:406:5: warning: implicit declaration of function ‘__disable_irq’ [-Wimplicit-function-declaration]
+     __disable_irq();
+     ^
+include/sdk/fsl_common.h: In function ‘EnableGlobalIRQ’:
+include/sdk/fsl_common.h:427:5: warning: implicit declaration of function ‘__set_PRIMASK’ [-Wimplicit-function-declaration]
+     __set_PRIMASK(primask);
+     ^
+src/main.c: In function ‘init’:
+src/main.c:10:2: warning: implicit declaration of function ‘clk_init’ [-Wimplicit-function-declaration]
+  USR_CHECK_RET_RETURN_FAILED(clk_init(), "clk init failed");
+  ^
+src/main.c: In function ‘main’:
+src/main.c:51:3: warning: implicit declaration of function ‘delay_ms’ [-Wimplicit-function-declaration]
+   delay_ms(10);
+   ^
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -Wa,-mimplicit-it=thumb -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/clk.o src/bsp/clk/clk.c
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -Wa,-mimplicit-it=thumb -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/gpio.o src/bsp/gpio/gpio.c
+In file included from include/sdk/fsl_iomuxc.h:34:0,
+                 from src/bsp/gpio/gpio.c:1:
+include/sdk/fsl_common.h: In function ‘EnableIRQ’:
+include/sdk/fsl_common.h:342:9: warning: implicit declaration of function ‘GIC_EnableIRQ’ [-Wimplicit-function-declaration]
+         GIC_EnableIRQ(interrupt);
+         ^
+include/sdk/fsl_common.h: In function ‘DisableIRQ’:
+include/sdk/fsl_common.h:380:9: warning: implicit declaration of function ‘GIC_DisableIRQ’ [-Wimplicit-function-declaration]
+         GIC_DisableIRQ(interrupt);
+         ^
+include/sdk/fsl_common.h: In function ‘DisableGlobalIRQ’:
+include/sdk/fsl_common.h:404:5: warning: implicit declaration of function ‘__get_PRIMASK’ [-Wimplicit-function-declaration]
+     uint32_t regPrimask = __get_PRIMASK();
+     ^
+include/sdk/fsl_common.h:406:5: warning: implicit declaration of function ‘__disable_irq’ [-Wimplicit-function-declaration]
+     __disable_irq();
+     ^
+include/sdk/fsl_common.h: In function ‘EnableGlobalIRQ’:
+include/sdk/fsl_common.h:427:5: warning: implicit declaration of function ‘__set_PRIMASK’ [-Wimplicit-function-declaration]
+     __set_PRIMASK(primask);
+     ^
+In file included from src/bsp/gpio/gpio.c:2:0:
+include/bsp/gpio/gpio.h: At top level:
+include/bsp/gpio/gpio.h:139:1: warning: no semicolon at end of struct or union
+ } gpio_io_sw_pad_ctl_config_union_t;
+ ^
+In file included from include/sdk/MCIMX6Y2.h:72:0,
+                 from include/sdk/fsl_common.h:39,
+                 from include/sdk/fsl_iomuxc.h:34,
+                 from src/bsp/gpio/gpio.c:1:
+src/bsp/gpio/gpio.c: In function ‘gpio_reg_group_update’:
+src/bsp/gpio/gpio.c:92:88: warning: suggest parentheses around comparison in operand of ‘==’ [-Wparentheses]
+  BIT_UPDATE_REG32_BY_COND(gpio_reg_group.dr_reg_addr, input_gpio_io_id, input_io_level == LEVEL_HIGH);
+                                                                                        ^
+include/common/common.h:22:13: note: in definition of macro ‘BIT_UPDATE_REG32_BY_COND’
+         if (COND == 0)                            \
+             ^
+src/bsp/gpio/gpio.c:92:88: warning: suggest parentheses around comparison in operand of ‘==’ [-Wparentheses]
+  BIT_UPDATE_REG32_BY_COND(gpio_reg_group.dr_reg_addr, input_gpio_io_id, input_io_level == LEVEL_HIGH);
+                                                                                        ^
+include/common/common.h:26:13: note: in definition of macro ‘BIT_UPDATE_REG32_BY_COND’
+         if (COND == 1)                            \
+             ^
+src/bsp/gpio/gpio.c:92:88: warning: suggest parentheses around comparison in operand of ‘==’ [-Wparentheses]
+  BIT_UPDATE_REG32_BY_COND(gpio_reg_group.dr_reg_addr, input_gpio_io_id, input_io_level == LEVEL_HIGH);
+                                                                                        ^
+include/common/common.h:30:13: note: in definition of macro ‘BIT_UPDATE_REG32_BY_COND’
+         if (COND == -1)                           \
+             ^
+src/bsp/gpio/gpio.c:93:88: warning: suggest parentheses around comparison in operand of ‘==’ [-Wparentheses]
+  BIT_UPDATE_REG32_BY_COND(gpio_reg_group.gdir_reg_addr, input_gpio_io_id, input_io_dir == DIRECTION_OUT);
+                                                                                        ^
+include/common/common.h:22:13: note: in definition of macro ‘BIT_UPDATE_REG32_BY_COND’
+         if (COND == 0)                            \
+             ^
+src/bsp/gpio/gpio.c:93:88: warning: suggest parentheses around comparison in operand of ‘==’ [-Wparentheses]
+  BIT_UPDATE_REG32_BY_COND(gpio_reg_group.gdir_reg_addr, input_gpio_io_id, input_io_dir == DIRECTION_OUT);
+                                                                                        ^
+include/common/common.h:26:13: note: in definition of macro ‘BIT_UPDATE_REG32_BY_COND’
+         if (COND == 1)                            \
+             ^
+src/bsp/gpio/gpio.c:93:88: warning: suggest parentheses around comparison in operand of ‘==’ [-Wparentheses]
+  BIT_UPDATE_REG32_BY_COND(gpio_reg_group.gdir_reg_addr, input_gpio_io_id, input_io_dir == DIRECTION_OUT);
+                                                                                        ^
+include/common/common.h:30:13: note: in definition of macro ‘BIT_UPDATE_REG32_BY_COND’
+         if (COND == -1)                           \
+             ^
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -Wa,-mimplicit-it=thumb -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/bsp_uart.o src/bsp/uart/bsp_uart.c
+In file included from include/sdk/imx6ul.h:16:0,
+                 from include/bsp/uart/bsp_uart.h:3,
+                 from src/bsp/uart/bsp_uart.c:11:
+include/sdk/fsl_common.h: In function ‘DisableGlobalIRQ’:
+include/sdk/fsl_common.h:404:5: warning: implicit declaration of function ‘__get_PRIMASK’ [-Wimplicit-function-declaration]
+     uint32_t regPrimask = __get_PRIMASK();
+     ^
+include/sdk/fsl_common.h:406:5: warning: implicit declaration of function ‘__disable_irq’ [-Wimplicit-function-declaration]
+     __disable_irq();
+     ^
+include/sdk/fsl_common.h: In function ‘EnableGlobalIRQ’:
+include/sdk/fsl_common.h:427:5: warning: implicit declaration of function ‘__set_PRIMASK’ [-Wimplicit-function-declaration]
+     __set_PRIMASK(primask);
+     ^
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -Wa,-mimplicit-it=thumb -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/beep.o src/driver/beep/beep.c
+In file included from src/driver/beep/beep.c:2:0:
+include/bsp/gpio/gpio.h:139:1: warning: no semicolon at end of struct or union
+ } gpio_io_sw_pad_ctl_config_union_t;
+ ^
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -Wa,-mimplicit-it=thumb -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/key.o src/driver/key/key.c
+In file included from src/driver/key/key.c:2:0:
+include/bsp/gpio/gpio.h:139:1: warning: no semicolon at end of struct or union
+ } gpio_io_sw_pad_ctl_config_union_t;
+ ^
+src/driver/key/key.c: In function ‘is_key0_pressed’:
+src/driver/key/key.c:28:9: warning: ‘level_ptr’ is used uninitialized in this function [-Wuninitialized]
+     int ret = gpio_io_level_query(GPIO1_ID, IO18_ID, level_ptr);
+         ^
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -Wa,-mimplicit-it=thumb -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/led.o src/driver/led/led.c
+In file included from src/driver/led/led.c:2:0:
+include/bsp/gpio/gpio.h:139:1: warning: no semicolon at end of struct or union
+ } gpio_io_sw_pad_ctl_config_union_t;
+ ^
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -Wa,-mimplicit-it=thumb -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/dfx_log.o src/dfx/log/dfx_log.c
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -Wa,-mimplicit-it=thumb -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/ctype.o src/common/stdio/ctype.c
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -Wa,-mimplicit-it=thumb -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/div64.o src/common/stdio/div64.c
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -Wa,-mimplicit-it=thumb -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/muldi3.o src/common/stdio/muldi3.c
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -Wa,-mimplicit-it=thumb -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/printf.o src/common/stdio/printf.c
+In file included from include/sdk/imx6ul.h:16:0,
+                 from include/bsp/uart/bsp_uart.h:3,
+                 from src/common/stdio/printf.c:4:
+include/sdk/fsl_common.h: In function ‘DisableGlobalIRQ’:
+include/sdk/fsl_common.h:404:5: warning: implicit declaration of function ‘__get_PRIMASK’ [-Wimplicit-function-declaration]
+     uint32_t regPrimask = __get_PRIMASK();
+     ^
+include/sdk/fsl_common.h:406:5: warning: implicit declaration of function ‘__disable_irq’ [-Wimplicit-function-declaration]
+     __disable_irq();
+     ^
+include/sdk/fsl_common.h: In function ‘EnableGlobalIRQ’:
+include/sdk/fsl_common.h:427:5: warning: implicit declaration of function ‘__set_PRIMASK’ [-Wimplicit-function-declaration]
+     __set_PRIMASK(primask);
+     ^
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -Wa,-mimplicit-it=thumb -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/string.o src/common/stdio/string.c
+arm-linux-gnueabihf-gcc -Wall -c -fno-builtin -Wa,-mimplicit-it=thumb -O2  -I include/  -I include/common/  -I include/common/stdio/  -I include/sdk/  -I include/bsp/clk/  -I include/bsp/gpio/  -I include/bsp/uart/  -I include/driver/beep  -I include/driver/key  -I include/driver/led  -I include/dfx/log -o obj/vsprintf.o src/common/stdio/vsprintf.c
+In file included from include/sdk/imx6ul.h:16:0,
+                 from include/bsp/uart/bsp_uart.h:3,
+                 from src/common/stdio/vsprintf.c:28:
+include/sdk/fsl_common.h: In function ‘DisableGlobalIRQ’:
+include/sdk/fsl_common.h:404:5: warning: implicit declaration of function ‘__get_PRIMASK’ [-Wimplicit-function-declaration]
+     uint32_t regPrimask = __get_PRIMASK();
+     ^
+include/sdk/fsl_common.h:406:5: warning: implicit declaration of function ‘__disable_irq’ [-Wimplicit-function-declaration]
+     __disable_irq();
+     ^
+include/sdk/fsl_common.h: In function ‘EnableGlobalIRQ’:
+include/sdk/fsl_common.h:427:5: warning: implicit declaration of function ‘__set_PRIMASK’ [-Wimplicit-function-declaration]
+     __set_PRIMASK(primask);
+     ^
+arm-linux-gnueabihf-ld      -Tlinker/imx6ull.lds -o obj/gpio-with-sdk.elf  obj/start.o  obj/lib1funcs.o  obj/main.o  obj/clk.o  obj/gpio.o  obj/bsp_uart.o  obj/beep.o  obj/key.o  obj/led.o  obj/dfx_log.o  obj/ctype.o  obj/div64.o  obj/muldi3.o  obj/printf.o  obj/string.o  obj/vsprintf.o -lgcc -L /usr/local/arm/gcc-linaro-4.9.4-2017.01-x86_64_arm-linux-gnueabihf/lib/gcc/arm-linux-gnueabihf/4.9.4
+arm-linux-gnueabihf-objcopy -O binary -S obj/gpio-with-sdk.elf obj/gpio-with-sdk.bin
+arm-linux-gnueabihf-objdump -D -m arm obj/gpio-with-sdk.elf > obj/gpio-with-sdk.dis

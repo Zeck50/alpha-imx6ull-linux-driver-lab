@@ -10,10 +10,10 @@ typedef enum led_status
     LED_STATUS_END,
 } led_status_t;
 
-void led_init();
-void led_toggle();
-void led_set_status(uint32_t status);
-uint32_t led_get_status();
+int led_init();
+int led_status_toggle();
+int led_status_set(uint32_t status);
+int led_status_get(uint32_t* status_ptr);
 
 #ifdef TEST
 void test_led_set_status(uint32_t status);

@@ -20,6 +20,7 @@
 #define GPIO5_DR_ADDR 0X20AC000
 
 #define MUX_MODE_GPIO 0x5
+#define MUX_MODE_GPIO_MASK 0xF
 
 typedef enum gpio_id
 {
@@ -157,20 +158,20 @@ typedef struct gpio_reg
 {
     enum gpio_id gpio_id;
     enum gpio_io_id gpio_io_id;
-    gpio_io_reg_t mux_reg;
-    gpio_io_reg_t pad_ctl_reg;
-    gpio_io_reg_t gdir_reg;
-    gpio_io_reg_t dr_reg;
+    volatile uintptr_t mux_reg_addr;
+    volatile uintptr_t pad_ctl_reg_addr;
+    volatile uintptr_t gdir_reg_addr;
+    volatile uintptr_t dr_reg_addr;
 } gpio_reg_t;
 
-void gpio_init(const gpio_io_config_t *gpio_io_config);
-void gpio_query_io_level(gpio_io_config_t *gpio_io_config);
-void gpio_update_io_level(gpio_io_config_t *gpio_io_config);
-void gpio_reg_update(const gpio_io_config_t *gpio_io_config);
-void gpio_reg_read(gpio_io_config_t *gpio_io_config);
+int gpio_init(const gpio_io_config_t *gpio_io_config_ptr);
+int gpio_io_level_query(const uint32_t gpio_id, const uint32_t gpio_io_id, uint32_t *level_ptr);
+int gpio_io_level_update(const uint32_t gpio_id, const uint32_t gpio_io_id, const uint32_t level);
+int gpio_reg_group_update(const gpio_io_config_t *gpio_io_config_ptr);
+int gpio_reg_group_read(const uint32_t gpio_id, const uint32_t gpio_io_id, gpio_io_config_t *gpio_io_config_ptr);
 #ifdef TEST
-void for_test_gpio_inject(gpio_reg_t *input_gpio_reg);
-void for_test_gpio_read(gpio_reg_t *input_gpio_reg);
+int for_test_gpio_inject(gpio_reg_t *input_gpio_reg_ptr);
+int for_test_gpio_read(gpio_reg_t *input_gpio_reg);
 #endif
 
 #endif

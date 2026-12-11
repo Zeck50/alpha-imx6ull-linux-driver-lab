@@ -1,14 +1,15 @@
 #include "dfx_log.h"
-#include "stdarg.h"
 #ifdef TEST
+#include "stdarg.h"
 #include "stdio.h"
 #else
-#include "printf.h"
+#include "vsprintf.h"
 #endif
 static dfx_log_fn g_fn = default_fn;
 
 void default_fn(const char *str)
 {
+    printf("%s", str);
 }
 
 void log_register(dfx_log_fn fn)
@@ -45,12 +46,21 @@ void log_v(const char *module_name, const char *log_level, const char *func_name
         len += (size_t)written;
     }
 
-    if (len == 0 || buf[len - 1] != '\n')
+    if (len == 0 || (buf[len - 1] != '\n'))
     {
+        buf[len++] = '\r';
         buf[len++] = '\n';
     }
     buf[len] = '\0';
     g_fn(buf);
+}
+
+void log_dfx(const char* module_name, const char* level, const char *func_name, const int line_num, const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    log_v(module_name, level, func_name, line_num, fmt, ap);
+    va_end(ap);
 }
 
 void drv_log_info(const char *func_name, const int line_num, const char *fmt, ...)
@@ -85,7 +95,7 @@ void bsp_log_error(const char *func_name, const int line_num, const char *fmt, .
     va_end(ap);
 }
 
-void app_log_info(const char *func_name, const int line_num, const char *fmt, ...)
+void usr_log_info(const char *func_name, const int line_num, const char *fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
@@ -93,7 +103,7 @@ void app_log_info(const char *func_name, const int line_num, const char *fmt, ..
     va_end(ap);
 }
 
-void app_log_error(const char *func_name, const int line_num, const char *fmt, ...)
+void usr_log_error(const char *func_name, const int line_num, const char *fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);

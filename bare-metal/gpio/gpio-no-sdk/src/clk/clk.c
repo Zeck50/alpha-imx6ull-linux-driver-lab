@@ -1,5 +1,6 @@
 #include "imx6ull.h"
 #include "clk.h"
+#include "common.h"
 
 static void delay_basic(uint32_t n)
 {
